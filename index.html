@@ -70,6 +70,10 @@
     <div class="card-title">Pedido de oración</div>
     <div class="field"><textarea id="pedido" placeholder="Escribí el pedido de oración..."></textarea></div>
   </div>
+ <div class="card">
+    <div class="card-title">Datos del conector</div>
+    <div class="field"><label>Nombre del conector</label><input type="text" id="conector" placeholder="Tu nombre completo"></div>
+  </div>
   <button class="btn-submit" id="btn-enviar" onclick="enviarFormulario()">Guardar contacto</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -107,7 +111,8 @@ async function enviarFormulario() {
   if (!validar()) { mostrarToast('Completá nombre y apellido', 'error'); return; }
   const btn = document.getElementById('btn-enviar');
   btn.disabled = true; btn.textContent = 'Guardando...';
-  const datos = { fecha: hoy(), hora: horaActual(), nombre: document.getElementById('nombre').value.trim(), apellido: document.getElementById('apellido').value.trim(), edad: document.getElementById('edad').value.trim(), telefono: document.getElementById('telefono').value.trim(), direccion: document.getElementById('direccion').value.trim(), localidad: document.getElementById('localidad').value.trim(), pedido: document.getElementById('pedido').value.trim() };
+  const datos = { fecha: hoy(), hora: horaActual(), nombre: document.getElementById('nombre').value.trim(), apellido: document.getElementById('apellido').value.trim(), edad: document.getElementById('edad').value.trim(), telefono: document.getElementById('telefono').value.trim(), direccion: document.getElementById('direccion').value.trim(), localidad: document.getElementById('localidad').value.trim(), pedido: document.getElementById('pedido').value.trim(),
+conector: document.getElementById('conector').value.trim() };
   try {
     const params = new URLSearchParams(datos);
     await fetch(SHEET_URL + '?' + params.toString(), { method: 'GET', mode: 'no-cors' });

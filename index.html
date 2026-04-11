@@ -4,280 +4,125 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#4f46e5">
-<title>Contactos Calle</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<title>MJA Escobar - Contactos</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; min-height: 100vh; }
-
-  .header { background: #4f46e5; color: white; padding: 16px 20px; position: sticky; top: 0; z-index: 10; }
-  .header h1 { font-size: 18px; font-weight: 600; }
-  .header p { font-size: 12px; opacity: 0.8; margin-top: 2px; }
-
-  .form-container { padding: 16px; max-width: 480px; margin: 0 auto; }
-
-  .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .card-title { font-size: 13px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
-
-  .field { margin-bottom: 14px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #111; min-height: 100vh; }
+  .header { background: #000; color: #d4a017; padding: 14px 20px; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid #d4a017; display: flex; align-items: center; gap: 14px; }
+  .header-text h1 { font-size: 17px; font-weight: 700; color: #d4a017; }
+  .header-text p { font-size: 11px; color: #a07810; margin-top: 2px; }
+  .form-container { padding: 16px; max-width: 460px; margin: 0 auto; }
+  .card { background: #1a1a1a; border-radius: 16px; padding: 18px; margin-bottom: 14px; border: 1px solid #2a2a2a; }
+  .card-title { font-size: 11px; font-weight: 700; color: #d4a017; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #2a2a2a; }
+  .field { margin-bottom: 13px; }
   .field:last-child { margin-bottom: 0; }
-  label { display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px; }
-  label .req { color: #ef4444; }
-
-  input, select, textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 8px;
-    font-size: 16px;
-    color: #111827;
-    background: white;
-    appearance: none;
-    -webkit-appearance: none;
-    transition: border-color 0.15s;
-    outline: none;
-  }
-  input:focus, select:focus, textarea:focus { border-color: #4f46e5; }
-  input.error, textarea.error { border-color: #ef4444; }
+  label { display: block; font-size: 13px; font-weight: 500; color: #c0a050; margin-bottom: 5px; }
+  label .req { color: #e05555; }
+  input, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #333; border-radius: 10px; font-size: 16px; color: #f0f0f0; background: #0d0d0d; transition: border-color 0.15s; outline: none; }
+  input:focus, textarea:focus { border-color: #d4a017; }
+  input.error, textarea.error { border-color: #e05555; }
+  input::placeholder, textarea::placeholder { color: #444; }
   textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
-  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
-
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-  .btn-submit {
-    width: 100%;
-    padding: 15px;
-    background: #4f46e5;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-bottom: 16px;
-    transition: background 0.15s, transform 0.1s;
-  }
-  .btn-submit:active { transform: scale(0.98); background: #4338ca; }
-  .btn-submit:disabled { background: #a5b4fc; cursor: not-allowed; }
-
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: #111827;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: transform 0.3s ease;
-    z-index: 100;
-    white-space: nowrap;
-    max-width: 90vw;
-    text-align: center;
-  }
+  .btn-submit { width: 100%; padding: 16px; background: #d4a017; color: #000; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 20px; transition: background 0.15s, transform 0.1s; }
+  .btn-submit:active { transform: scale(0.98); background: #b8880f; }
+  .btn-submit:disabled { background: #7a6010; color: #444; cursor: not-allowed; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: #1a1a1a; color: #f0f0f0; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; transition: transform 0.3s ease; z-index: 100; white-space: nowrap; max-width: 90vw; text-align: center; border: 1px solid #333; }
   .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast.success { background: #065f46; }
-  .toast.error { background: #991b1b; }
-
-  .counter { background: #ede9fe; border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  .counter-num { font-size: 28px; font-weight: 700; color: #4f46e5; }
-  .counter-label { font-size: 13px; color: #6d28d9; font-weight: 500; }
-
-  .config-note { background: #fef3c7; border-radius: 8px; padding: 12px; font-size: 13px; color: #92400e; line-height: 1.5; margin-bottom: 16px; }
-  .config-note strong { display: block; margin-bottom: 4px; }
-  .config-note code { background: #fde68a; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
-
-  .pending-badge { background: #fef3c7; color: #92400e; border-radius: 20px; padding: 2px 10px; font-size: 12px; font-weight: 500; }
+  .toast.success { background: #0d2b1a; border-color: #1a5c35; color: #4caf7d; }
+  .toast.error { background: #2b0d0d; border-color: #5c1a1a; color: #e07070; }
+  .counter { background: #0d0d0d; border: 1px solid #d4a017; border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .counter-num { font-size: 32px; font-weight: 800; color: #d4a017; line-height: 1; }
+  .counter-label { font-size: 12px; color: #a07810; font-weight: 500; margin-top: 2px; }
+  .pending-badge { background: #2b1a00; color: #d4a017; border: 1px solid #7a5010; border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; }
 </style>
 </head>
 <body>
-
 <div class="header">
-  <h1>📋 Contactos en la Calle</h1>
-  <p id="fecha-header">Cargando fecha...</p>
+  <div class="header-text">
+    <h1>MJA Escobar — Contactos en la calle</h1>
+    <p id="fecha-header">Cargando...</p>
+  </div>
 </div>
-
 <div class="form-container">
-
   <div class="counter">
     <div>
       <div class="counter-num" id="count-today">0</div>
-      <div class="counter-label">cargados hoy</div>
+      <div class="counter-label">contactos cargados hoy</div>
     </div>
-    <span class="pending-badge" id="pending-badge" style="display:none">⏳ pendientes de envío</span>
+    <span class="pending-badge" id="pending-badge" style="display:none">⏳ pendientes</span>
   </div>
-
-  <div class="config-note" id="config-note">
-    <strong>⚙️ Paso 1: Configurar tu Google Sheet</strong>
-    Reemplazá la URL de abajo con tu Web App URL de Google Sheets.<br>
-    <code>const SHEET_URL = "TU_URL_AQUI"</code><br>
-    Seguí las instrucciones del archivo de configuración adjunto.
-  </div>
-
   <div class="card">
     <div class="card-title">Datos personales</div>
-
-    <div class="field">
-      <label>Nombre <span class="req">*</span></label>
-      <input type="text" id="nombre" placeholder="Ej: María" autocomplete="given-name" inputmode="text">
-    </div>
-    <div class="field">
-      <label>Apellido <span class="req">*</span></label>
-      <input type="text" id="apellido" placeholder="Ej: González" autocomplete="family-name" inputmode="text">
-    </div>
-    <div class="field">
-      <label>Edad</label>
-      <input type="number" id="edad" placeholder="Ej: 35" min="1" max="120" inputmode="numeric">
-    </div>
-    <div class="field">
-      <label>Teléfono</label>
-      <input type="tel" id="telefono" placeholder="Ej: 11 2345-6789" inputmode="tel" autocomplete="tel">
-    </div>
+    <div class="field"><label>Nombre <span class="req">*</span></label><input type="text" id="nombre" placeholder="Ej: María" autocomplete="given-name"></div>
+    <div class="field"><label>Apellido <span class="req">*</span></label><input type="text" id="apellido" placeholder="Ej: González" autocomplete="family-name"></div>
+    <div class="field"><label>Edad</label><input type="number" id="edad" placeholder="Ej: 35" min="1" max="120" inputmode="numeric"></div>
+    <div class="field"><label>Teléfono</label><input type="tel" id="telefono" placeholder="Ej: 11 2345-6789" autocomplete="tel"></div>
   </div>
-
   <div class="card">
     <div class="card-title">Ubicación</div>
-    <div class="field">
-      <label>Dirección</label>
-      <input type="text" id="direccion" placeholder="Ej: Av. San Martín 1234" inputmode="text">
-    </div>
-    <div class="field">
-      <label>Localidad</label>
-      <input type="text" id="localidad" placeholder="Ej: Don Torcuato" inputmode="text">
-    </div>
+    <div class="field"><label>Dirección</label><input type="text" id="direccion" placeholder="Ej: Av. San Martín 1234"></div>
+    <div class="field"><label>Localidad</label><input type="text" id="localidad" placeholder="Ej: Don Torcuato"></div>
   </div>
-
   <div class="card">
     <div class="card-title">Pedido de oración</div>
-    <div class="field">
-      <textarea id="pedido" placeholder="Escribí el pedido de oración de la persona..."></textarea>
-    </div>
+    <div class="field"><textarea id="pedido" placeholder="Escribí el pedido de oración..."></textarea></div>
   </div>
-
-  <button class="btn-submit" id="btn-enviar" onclick="enviarFormulario()">
-    Guardar contacto
-  </button>
-
+  <button class="btn-submit" id="btn-enviar" onclick="enviarFormulario()">Guardar contacto</button>
 </div>
-
 <div class="toast" id="toast"></div>
-
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbyzo8eyA7OGqG3A7oA0-mQsUc026OSI7MXe5eo1q3g-ajN8rtFCIoHboLT2Z3AKC8kY_g/exec";
-
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzuy4LqSTYHz2HMeR_BkOqYoGBTlN6iN_nFSB2nnHu0hvUwv4Uv1DyRSItLXqANEENhTA/exec";
 let countToday = parseInt(localStorage.getItem('count_' + hoy()) || '0');
 let pending = JSON.parse(localStorage.getItem('pending_contacts') || '[]');
-
-function hoy() {
-  return new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' });
-}
-
-function horaActual() {
-  return new Date().toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit' });
-}
-
-document.getElementById('fecha-header').textContent = hoy() + ' — ' + horaActual();
+function hoy() { return new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' }); }
+function horaActual() { return new Date().toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit' }); }
+document.getElementById('fecha-header').textContent = hoy();
 actualizarContador();
 procesarPendientes();
-
 function actualizarContador() {
   document.getElementById('count-today').textContent = countToday;
-  if (pending.length > 0) {
-    const badge = document.getElementById('pending-badge');
-    badge.textContent = '⏳ ' + pending.length + ' pendiente' + (pending.length > 1 ? 's' : '');
-    badge.style.display = 'inline-block';
-  } else {
-    document.getElementById('pending-badge').style.display = 'none';
-  }
+  const badge = document.getElementById('pending-badge');
+  if (pending.length > 0) { badge.textContent = '⏳ ' + pending.length + ' pendiente' + (pending.length > 1 ? 's' : ''); badge.style.display = 'inline-block'; }
+  else { badge.style.display = 'none'; }
 }
-
 function mostrarToast(msg, tipo) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast ' + tipo;
-  t.classList.add('show');
+  t.textContent = msg; t.className = 'toast ' + tipo; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 3500);
 }
-
 function limpiarFormulario() {
-  ['nombre','apellido','edad','telefono','direccion','localidad','pedido'].forEach(id => {
-    document.getElementById(id).value = '';
-    document.getElementById(id).classList.remove('error');
-  });
+  ['nombre','apellido','edad','telefono','direccion','localidad','pedido'].forEach(id => { document.getElementById(id).value = ''; document.getElementById(id).classList.remove('error'); });
   document.getElementById('nombre').focus();
 }
-
 function validar() {
   let ok = true;
-  const nombre = document.getElementById('nombre').value.trim();
-  const apellido = document.getElementById('apellido').value.trim();
-  if (!nombre) { document.getElementById('nombre').classList.add('error'); ok = false; }
-  if (!apellido) { document.getElementById('apellido').classList.add('error'); ok = false; }
+  if (!document.getElementById('nombre').value.trim()) { document.getElementById('nombre').classList.add('error'); ok = false; }
+  if (!document.getElementById('apellido').value.trim()) { document.getElementById('apellido').classList.add('error'); ok = false; }
   return ok;
 }
-
 async function enviarFormulario() {
-  if (!validar()) {
-    mostrarToast('Completá nombre y apellido', 'error');
-    return;
-  }
-
+  if (!validar()) { mostrarToast('Completá nombre y apellido', 'error'); return; }
   const btn = document.getElementById('btn-enviar');
-  btn.disabled = true;
-  btn.textContent = 'Guardando...';
-
-  const datos = {
-    fecha: hoy(),
-    hora: horaActual(),
-    nombre: document.getElementById('nombre').value.trim(),
-    apellido: document.getElementById('apellido').value.trim(),
-    edad: document.getElementById('edad').value.trim(),
-    telefono: document.getElementById('telefono').value.trim(),
-    direccion: document.getElementById('direccion').value.trim(),
-    localidad: document.getElementById('localidad').value.trim(),
-    pedido: document.getElementById('pedido').value.trim()
-  };
-
-  if (SHEET_URL === "https://script.google.com/macros/s/AKfycbzuy4LqSTYHz2HMeR_BkOqYoGBTlN6iN_nFSB2nnHu0hvUwv4Uv1DyRSItLXqANEENhTA/exec") {
-    pending.push(datos);
-    localStorage.setItem('pending_contacts', JSON.stringify(pending));
-    countToday++;
-    localStorage.setItem('count_' + hoy(), countToday);
-    actualizarContador();
-    limpiarFormulario();
-    mostrarToast('✅ Guardado localmente (configurar Sheet)', 'success');
-    btn.disabled = false;
-    btn.textContent = 'Guardar contacto';
-    return;
-  }
-
+  btn.disabled = true; btn.textContent = 'Guardando...';
+  const datos = { fecha: hoy(), hora: horaActual(), nombre: document.getElementById('nombre').value.trim(), apellido: document.getElementById('apellido').value.trim(), edad: document.getElementById('edad').value.trim(), telefono: document.getElementById('telefono').value.trim(), direccion: document.getElementById('direccion').value.trim(), localidad: document.getElementById('localidad').value.trim(), pedido: document.getElementById('pedido').value.trim() };
   try {
     const params = new URLSearchParams(datos);
     await fetch(SHEET_URL + '?' + params.toString(), { method: 'GET', mode: 'no-cors' });
-    countToday++;
-    localStorage.setItem('count_' + hoy(), countToday);
-    actualizarContador();
-    limpiarFormulario();
+    countToday++; localStorage.setItem('count_' + hoy(), countToday);
+    actualizarContador(); limpiarFormulario();
     mostrarToast('✅ Contacto guardado correctamente', 'success');
   } catch(e) {
-    pending.push(datos);
-    localStorage.setItem('pending_contacts', JSON.stringify(pending));
-    countToday++;
-    localStorage.setItem('count_' + hoy(), countToday);
-    actualizarContador();
-    limpiarFormulario();
+    pending.push(datos); localStorage.setItem('pending_contacts', JSON.stringify(pending));
+    countToday++; localStorage.setItem('count_' + hoy(), countToday);
+    actualizarContador(); limpiarFormulario();
     mostrarToast('Sin internet: guardado localmente', 'error');
   }
-
-  btn.disabled = false;
-  btn.textContent = 'Guardar contacto';
+  btn.disabled = false; btn.textContent = 'Guardar contacto';
 }
-
 async function procesarPendientes() {
-  if (pending.length === 0 || SHEET_URL === "TU_URL_AQUI") return;
+  if (pending.length === 0) return;
   const copia = [...pending];
   for (const datos of copia) {
     try {

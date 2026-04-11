@@ -241,7 +241,7 @@ async function enviarFormulario() {
     pedido: document.getElementById('pedido').value.trim()
   };
 
-  if (SHEET_URL === "TU_URL_AQUI") {
+  if (SHEET_URL === "https://script.google.com/macros/s/AKfycbzuy4LqSTYHz2HMeR_BkOqYoGBTlN6iN_nFSB2nnHu0hvUwv4Uv1DyRSItLXqANEENhTA/exec") {
     pending.push(datos);
     localStorage.setItem('pending_contacts', JSON.stringify(pending));
     countToday++;
